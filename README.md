@@ -27,6 +27,8 @@ The same command also shows what the scheduler does before the start day, after 
 
 The Ubuntu job also validates the [sample systemd service and timer](deployment/systemd/README.md) and prints the next three daily checks at 09:15 Berlin time. The hosted runner uses synthetic files and needs no server rental, portal login, or email credentials. The systemd units are a starting point for a future Linux VM.
 
+See the [passing Ubuntu job](https://github.com/mahersheikhi/monthly-transit-invoice-agent/actions/runs/47349519044/job/145097936304) for the test results, PDF verification output, and timer checks.
+
 ## Why I built it
 
 Getting a monthly receipt meant signing in, finding my subscription, requesting the invoice, returning later to download it, and forwarding the file. The portal lists invoices by creation date, and two invoices created on the same day can cover different billing periods. I automated the routine and made the PDF itself the source of truth for delivery.
