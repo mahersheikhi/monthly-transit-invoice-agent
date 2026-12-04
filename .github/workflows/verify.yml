@@ -10,7 +10,13 @@ permissions:
 
 jobs:
   verify:
-    runs-on: windows-latest
+    name: Offline verification (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -26,3 +32,11 @@ jobs:
       - run: python -m pip install -r requirements-demo.txt
       - run: npm test
       - run: npm run demo
+      - name: Validate systemd deployment files
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          systemd-analyze verify deployment/systemd/transit-invoice.service deployment/systemd/transit-invoice.timer
+          schedule=$(sed -n 's/^OnCalendar=//p' deployment/systemd/transit-invoice.timer)
+          test -n "$schedule"
+          systemd-analyze calendar --iterations=3 "$schedule"

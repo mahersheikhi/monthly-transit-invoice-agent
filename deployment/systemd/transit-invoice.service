@@ -1,0 +1,20 @@
+[Unit]
+Description=Retrieve and deliver the monthly transit invoice
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=transit-invoice
+Group=transit-invoice
+WorkingDirectory=/opt/transit-invoice
+Environment=PATH=/opt/transit-invoice/.venv/bin:/usr/local/bin:/usr/bin
+Environment=PLAYWRIGHT_BROWSERS_PATH=/var/lib/transit-invoice/playwright
+ExecStart=/usr/bin/env node src/monthly.js
+TimeoutStartSec=10min
+StateDirectory=transit-invoice
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/transit-invoice/data /opt/transit-invoice/invoices

@@ -2,7 +2,7 @@
 
 [![Offline verification](https://github.com/mahersheikhi/monthly-transit-invoice-agent/actions/workflows/verify.yml/badge.svg)](https://github.com/mahersheikhi/monthly-transit-invoice-agent/actions/workflows/verify.yml)
 
-A Windows automation that requests a monthly transit invoice from MVG, verifies the billing period inside the PDF, and emails the verified invoice.
+A local automation that requests a monthly transit invoice from MVG, verifies the billing period inside the PDF, and emails the verified invoice. It includes Windows scheduling and a Linux deployment example.
 
 ## Demo
 
@@ -21,7 +21,11 @@ march.pdf | billing period 2026-03 | rejected
 april.pdf | billing period 2026-04 | accepted
 ```
 
-The same command also shows what the scheduler does before the start day, after a request, and after delivery. Once dependencies are installed, it runs offline without credentials. GitHub Actions runs the demo and the scheduling tests on Windows.
+The same command also shows what the scheduler does before the start day, after a request, and after delivery. Once dependencies are installed, it runs offline without credentials. GitHub Actions runs the demo and the scheduling tests on Windows and Ubuntu.
+
+## Linux deployment demo
+
+The Ubuntu job also validates the [sample systemd service and timer](deployment/systemd/README.md) and prints the next three daily checks at 09:15 Berlin time. The hosted runner uses synthetic files and needs no server rental, portal login, or email credentials. The systemd units are a starting point for a future Linux VM.
 
 ## Why I built it
 
@@ -38,14 +42,14 @@ Codex helped investigate the failure and iterate on the fix. The scheduled job r
 ## How it works
 
 1. **Authenticate locally.** Playwright opens a browser for manual sign-in and saves the session on the workstation.
-2. **Check the current month.** Windows Task Scheduler runs daily at 09:15 by default. From the third day of each month, the job first looks for a matching invoice, then requests it if needed.
+2. **Check the current month.** The daily timer runs at 09:15 by default. From the third day of each month, the job first looks for a matching invoice, then requests it if needed.
 3. **Follow up on pending requests.** Later runs check for the PDF. The workflow records intent before submission so an uncertain response doesn't trigger a second request.
 4. **Verify the document.** The job downloads candidate PDFs and uses Python and pypdf to confirm the document covers exactly the requested calendar month.
 5. **Deliver and record.** Nodemailer sends the verified PDF through configured SMTP. A local delivery record tracks the PDF hash for the recipient. An uncertain email outcome requires manual review.
 
 The workflow keeps state locally, serializes runs with a lock, and updates state via temporary files. It depends on a valid portal session and on MVG's current interface. If the interface changes or a PDF uses an unfamiliar layout, check the portal and inspect the local logs before retrying.
 
-## Local setup
+## Windows setup
 
 Requires Windows and PowerShell for scheduling, plus Node.js 22+, Python 3, and an MVG account.
 

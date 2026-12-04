@@ -1,0 +1,10 @@
+[Unit]
+Description=Check monthly transit invoices daily at 09:15 Berlin time
+
+[Timer]
+OnCalendar=*-*-* 09:15:00 Europe/Berlin
+Persistent=true
+Unit=transit-invoice.service
+
+[Install]
+WantedBy=timers.target
