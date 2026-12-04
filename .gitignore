@@ -1,0 +1,12 @@
+node_modules/
+.env
+auth/
+invoices/
+data/
+logs/
+playwright-report/
+test-results/
+*.pdf
+*.log
+__pycache__/
+.venv/
