@@ -41,6 +41,8 @@ Codex helped investigate the failure and iterate on the fix. The scheduled job r
 
 ## How it works
 
+![Animated example of the five-step workflow: sign in, check or request the invoice, follow up, verify the PDF billing period, and deliver it by email.](docs/media/invoice-workflow.gif)
+
 1. **Authenticate locally.** Playwright opens a browser for manual sign-in and saves the session on the workstation.
 2. **Check the current month.** The daily timer runs at 09:15 by default. From the third day of each month, the job first looks for a matching invoice, then requests it if needed.
 3. **Follow up on pending requests.** Later runs check for the PDF. The workflow records intent before submission so an uncertain response doesn't trigger a second request.
