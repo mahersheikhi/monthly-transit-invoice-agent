@@ -1,6 +1,6 @@
 # Monthly Transit Invoice Agent
 
-A local automation that requests a monthly transit invoice from MVG, verifies the billing period inside the PDF, and emails the verified invoice. It includes Windows scheduling and a Linux deployment example.
+A local automation that requests monthly transit invoices through the [MVG customer portal](https://www.mvg.de/kundenportal/vertragsverwaltung.html), verifies the billing period inside each PDF, and emails the verified invoice. MVG stands for Münchner Verkehrsgesellschaft, Munich’s public transport operator for the U-Bahn, buses, and trams. The project includes Windows scheduling and a Linux deployment example.
 
 ## Demo
 
@@ -33,7 +33,7 @@ Getting a monthly receipt requires signing in, finding the subscription, request
 
 ## Case study: Recovering from a portal change
 
-The scheduled run timed out at **Rechnung anfordern**. Using Codex and Playwright's accessibility snapshots, I traced the failure to a portal change. MVG had moved the request button into the Deutschlandticket section and renamed it **Neue Rechnung erstellen**.
+The scheduled run timed out while looking for **Rechnung anfordern** (Request invoice) on the MVG website. Using Codex and Playwright's accessibility snapshots, I traced the failure to a portal change. MVG had moved the request button into the Deutschlandticket section and renamed it **Neue Rechnung erstellen** (Create new invoice).
 
 I updated the browser flow to open the subscription, use the new button, and verify that exactly the requested month was selected in the dialog before submitting. When the click returned without a success message, I ran the follow-up check. It looked for the PDF and skipped a repeat request because the first attempt was already recorded.
 
